@@ -160,36 +160,9 @@ export const gamesProjects: Project[] = [
     imageType: 'standard',
     imageSrc: nailongifyImage,
   },
-  {
-    title: '137Games',
-    subtitle: 'Private multiplayer party-game library built for friends',
-    tech: ['Node.js', 'Socket.IO', 'React', 'TypeScript'],
-    description:
-      'Self-hosted multiplayer game hub for friends with shared accounts, live rooms, and real-time game servers.',
-    imageType: 'standard',
-    imageSrc: '/assets/137games.svg',
-  },
 ];
 
 export const otherProjects: Project[] = [
-  {
-    title: 'Focus Muffle',
-    subtitle: 'System-wide audio muffle menu bar app for macOS & Windows',
-    tech: ['Swift', 'Core Audio', 'SwiftUI'],
-    description:
-      'Menu bar app that muffles all system audio for focusing via a Core Audio process tap, with five acoustic rooms, draggable EQ, and an audio-reactive shader ring.',
-    imageType: 'standard',
-    imageSrc: '/assets/focus-muffle.png',
-  },
-  {
-    title: 'Friend Time',
-    subtitle: 'Multiplayer screen-time iOS app on TestFlight',
-    tech: ['SwiftUI', 'FamilyControls', 'Supabase'],
-    description:
-      'iOS screen-time league app for friends with Apple Screen Time tracking, category breakdowns, and live scrolling-now indicators.',
-    imageType: 'iphone',
-    imageSrc: '/assets/friend-time.png',
-  },
   {
     title: 'The Boards',
     subtitle: 'Shared leaderboard iOS app — 100+ users on the App Store',

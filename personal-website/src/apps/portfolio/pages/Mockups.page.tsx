@@ -23,8 +23,6 @@ const EXPERIENCE_COLORS: Record<string, string> = {
 };
 
 const PROJECT_COLORS: Record<string, string> = {
-  'Focus Muffle': '#c8c8c8',
-  'Friend Time': '#ffb6d9',
   'The Boards': '#ffd000',
   'Insu': '#a8d4ff',
   'IMitate': '#ffb6d9',
@@ -34,7 +32,6 @@ const PROJECT_COLORS: Record<string, string> = {
 const GAME_COLORS: Record<string, string> = {
   'Property Higher or Lower?': '#c8c8c8',
   'Nailongify': '#ffb6d9',
-  '137Games': '#a8d4ff',
 };
 
 export function MockupsPage() {
