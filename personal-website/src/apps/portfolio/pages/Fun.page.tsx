@@ -384,9 +384,11 @@ export function FunPage() {
                         </React.Fragment>
                       ))}
                     </Text>
-                    <a href={project.demoLink} target="_blank" rel="noopener noreferrer" className={classes.projectCta}>
-                      Check it out
-                    </a>
+                    {project.demoLink && (
+                      <a href={project.demoLink} target="_blank" rel="noopener noreferrer" className={classes.projectCta}>
+                        Check it out
+                      </a>
+                    )}
                     {project.codeLink && (
                       <a href={project.codeLink} target="_blank" rel="noopener noreferrer" className={classes.codeLink}>
                         {project.codeLink.includes('github') ? "Here's the code if you want" : 'Code'}
@@ -395,17 +397,23 @@ export function FunPage() {
                   </div>
                   <div className={classes.projectRight}>
                     {project.imageType === 'iphone' ? (
-                      <FloatingCard
-                        href={project.demoLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={classes.projectImageLink}
-                      >
+                      project.demoLink ? (
+                        <FloatingCard
+                          href={project.demoLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={classes.projectImageLink}
+                        >
+                          <div className={classes.iphoneProjectImage}>
+                            <img src={project.imageSrc} alt={`${project.title} Screenshot`} />
+                          </div>
+                        </FloatingCard>
+                      ) : (
                         <div className={classes.iphoneProjectImage}>
                           <img src={project.imageSrc} alt={`${project.title} Screenshot`} />
                         </div>
-                      </FloatingCard>
-                    ) : (
+                      )
+                    ) : project.demoLink ? (
                       <a
                         href={project.demoLink}
                         target="_blank"
@@ -416,6 +424,10 @@ export function FunPage() {
                           <img src={project.imageSrc} alt={`${project.title} Screenshot`} />
                         </div>
                       </a>
+                    ) : (
+                      <div className={classes.projectImage}>
+                        <img src={project.imageSrc} alt={`${project.title} Screenshot`} />
+                      </div>
                     )}
                   </div>
                 </div>
@@ -481,9 +493,11 @@ export function FunPage() {
                         </React.Fragment>
                       ))}
                     </Text>
-                    <a href={project.demoLink} target="_blank" rel="noopener noreferrer" className={classes.projectCta}>
-                      Check it out
-                    </a>
+                    {project.demoLink && (
+                      <a href={project.demoLink} target="_blank" rel="noopener noreferrer" className={classes.projectCta}>
+                        Check it out
+                      </a>
+                    )}
                     {project.codeLink && (
                       <a href={project.codeLink} target="_blank" rel="noopener noreferrer" className={classes.codeLink}>
                         {project.codeLink.includes('github') ? "Here's the code if you want" : 'Code'}
@@ -492,17 +506,23 @@ export function FunPage() {
                   </div>
                   <div className={classes.projectRight}>
                     {project.imageType === 'iphone' ? (
-                      <FloatingCard
-                        href={project.demoLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={classes.projectImageLink}
-                      >
+                      project.demoLink ? (
+                        <FloatingCard
+                          href={project.demoLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={classes.projectImageLink}
+                        >
+                          <div className={classes.iphoneProjectImage}>
+                            <img src={project.imageSrc} alt={`${project.title} Screenshot`} />
+                          </div>
+                        </FloatingCard>
+                      ) : (
                         <div className={classes.iphoneProjectImage}>
                           <img src={project.imageSrc} alt={`${project.title} Screenshot`} />
                         </div>
-                      </FloatingCard>
-                    ) : (
+                      )
+                    ) : project.demoLink ? (
                       <a
                         href={project.demoLink}
                         target="_blank"
@@ -513,6 +533,10 @@ export function FunPage() {
                           <img src={project.imageSrc} alt={`${project.title} Screenshot`} />
                         </div>
                       </a>
+                    ) : (
+                      <div className={classes.projectImage}>
+                        <img src={project.imageSrc} alt={`${project.title} Screenshot`} />
+                      </div>
                     )}
                   </div>
                 </div>

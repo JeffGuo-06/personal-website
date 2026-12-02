@@ -18,7 +18,7 @@ export interface Project {
   tech: string[];
   description: string;
   codeLink?: string;
-  demoLink: string;
+  demoLink?: string;
   imageType: 'standard' | 'iphone';
   imageSrc: string;
 }
@@ -140,38 +140,62 @@ get ur linkedin on
 
 // Projects Data
 export const gamesProjects: Project[] = [
-    {
+  {
     title: 'Property Higher or Lower?',
-    subtitle: 'Guess which GTA property costs more',
-    tech: ['Selenium','Node'],
+    subtitle: 'Real-estate price guessing game — 400+ users',
+    tech: ['React', 'Supabase', 'Selenium'],
     description:
-      "Housing is cooked rn, and I made a game out of it. Guess which property in the GTA costs more.",
-    //codeLink: 'https://github.com/JeffGuo-06/nailongify',
+      'Real-estate price guessing game with multi-pack leaderboards, percentile rankings, and a checkpointing Selenium listing pipeline. 400+ users.',
     demoLink: 'https://property.guojeff.com',
     imageType: 'standard',
     imageSrc: propertyImage,
   },
   {
     title: 'Nailongify',
-    subtitle: 'Face filter game with leaderboards',
-    tech: ['If life was a highway,', "I'd wanna ride it", 'All Nailong'],
+    subtitle: 'Real-time facial expression game — 300+ users',
+    tech: ['React', 'TensorFlow.js', 'face-api.js', 'Supabase'],
     description:
-      "Use your camera to turn yourself into Nailong, hold each nailong face to unlock them, try to unlock all 8 in the fastest time. Also there's a leaderboard because, it's fun.",
-    //codeLink: 'https://github.com/JeffGuo-06/nailongify',
+      'In-browser facial expression matching game with zero server inference, 68-landmark geometry blending, and Supabase leaderboards. 300+ users.',
     demoLink: 'https://nailongify.guojeff.com',
     imageType: 'standard',
     imageSrc: nailongifyImage,
-  }
-
-  // Add more games here...
+  },
+  {
+    title: '137Games',
+    subtitle: 'Private multiplayer party-game library built for friends',
+    tech: ['Node.js', 'Socket.IO', 'React', 'TypeScript'],
+    description:
+      'Self-hosted multiplayer game hub for friends with shared accounts, live rooms, and real-time game servers.',
+    imageType: 'standard',
+    imageSrc: '/assets/137games.svg',
+  },
 ];
 
 export const otherProjects: Project[] = [
   {
+    title: 'Focus Muffle',
+    subtitle: 'System-wide audio muffle menu bar app for macOS & Windows',
+    tech: ['Swift', 'Core Audio', 'SwiftUI'],
+    description:
+      'Menu bar app that muffles all system audio for focusing via a Core Audio process tap, with five acoustic rooms, draggable EQ, and an audio-reactive shader ring.',
+    imageType: 'standard',
+    imageSrc: '/assets/focus-muffle.png',
+  },
+  {
+    title: 'Friend Time',
+    subtitle: 'Multiplayer screen-time iOS app on TestFlight',
+    tech: ['SwiftUI', 'FamilyControls', 'Supabase'],
+    description:
+      'iOS screen-time league app for friends with Apple Screen Time tracking, category breakdowns, and live scrolling-now indicators.',
+    imageType: 'iphone',
+    imageSrc: '/assets/friend-time.png',
+  },
+  {
     title: 'The Boards',
     subtitle: 'Shared leaderboard iOS app — 100+ users on the App Store',
     tech: ['React Native', 'Expo', 'Supabase'],
-    description: 'Real-time leaderboards and push notifications for friend group competitions.',
+    description:
+      'Shipped to the App Store (100+ users) with Supabase Realtime leaderboards and Expo push notifications.',
     codeLink: 'https://github.com/JeffGuo-06/the-boards',
     demoLink: 'https://theboards.app',
     imageType: 'iphone',
@@ -179,9 +203,10 @@ export const otherProjects: Project[] = [
   },
   {
     title: 'Insu',
-    subtitle: 'Automated insulin management iOS app',
+    subtitle: 'Automated insulin delivery iOS app',
     tech: ['Swift', 'CoreBluetooth', 'RileyLink'],
-    description: 'Led a team of 4 to build an iOS app integrating with glucose monitors and insulin pumps over Bluetooth.',
+    description:
+      'Led 4 engineers building a Type 1 diabetes iOS app connecting glucose monitors and insulin pumps over Bluetooth with live state reconciliation.',
     codeLink: 'https://github.com/liyuxiao2/INSU',
     demoLink: 'https://devpost.com/software/insu',
     imageType: 'standard',
@@ -199,7 +224,7 @@ export const otherProjects: Project[] = [
   },
   {
     title: 'SHOUT',
-    subtitle: 'AI voice removal for concert videos — 50+ waitlist signups',
+    subtitle: 'AI voice removal for concert videos — TestFlight beta',
     tech: ['Swift', 'AudioShake', 'Vercel'],
     description: 'iOS app that removes your voice from concert videos using AI stem separation.',
     demoLink: 'https://guojeff.com/shout',
@@ -212,10 +237,9 @@ export const otherProjects: Project[] = [
 export const educationItems: EducationItem[] = [
   {
     school: 'University of Waterloo',
-    program: 'Computational Mathematics',
-    gpa: '3.93',
+    program: 'Bachelor of Mathematics, Computational Mathematics',
     location: 'Waterloo, ON',
-    dateRange: 'Sep 2024 - Jan 2029',
+    dateRange: 'Sep 2023 - Jan 2028',
   },
 ];
 
@@ -223,23 +247,36 @@ export const educationItems: EducationItem[] = [
 export const experienceItems: ExperienceItem[] = [
   {
     role: 'Software Engineering Intern',
-    company: 'Inductive Solution',
-    location: 'Boston, MA',
-    dateRange: 'Jan 2026 - Apr 2026',
+    company: 'Superwhisper',
+    companyLink: 'https://superwhisper.com',
+    location: 'Toronto, ON',
+    dateRange: 'Sep 2026 - Dec 2026',
     bullets: [
-      'Shipped Stripe billing across Node/Prisma backend and web/iOS/Android UI: webhook handler with TOCTOU race fix, credit-based pricing, and Flyway migration.',
-      'Rebuilt mobile push notifications: migrated iOS from NSE rich notifications to Expo Push Service, hardened the Sygnal gateway with timeouts and 5xx retry.',
-      'Eliminated a shared Matrix admin token shipped in client bundles by architecting a server-side login proxy with per-user credentials across mobile, web, Node/Prisma backend.',
+      'Shipped 21 features and fixes across 8 macOS releases in 10 weeks for 200K+ weekly users (Swift, SwiftUI, AppKit).',
+      'Pitched and built Muffle, a Core Audio process tap that lowers and low-pass filters background audio during dictation with automatic device-change rebuilds (Swift, Core Audio).',
+      'Pitched and built one-step local import from 6 dictation and meeting apps (Wispr Flow, Aqua Voice, Typeless, Willow Voice, and more), verified on 3,022 real dictations and used in onboarding and enterprise sales.',
+      'Built multi-agent sessions (Option+Tab live-status switcher, terminal/tmux jump, reply stack); cut terminal client lookup from 700 ms to 4 ms across 7 terminals.',
     ],
   },
   {
-    role: 'Tech Content Creator',
+    role: 'Software Engineering Intern',
+    company: 'Inductive Solutions',
+    location: 'Boston, MA',
+    dateRange: 'Jan 2026 - Apr 2026',
+    bullets: [
+      'Built Stripe billing (credit pricing, Flyway migrations) across web, iOS, and Android; fixed a webhook TOCTOU race by catching P2002 conflicts and reusing the existing row (Node.js, Prisma).',
+      'Reworked push notifications on Expo Push Service with images and in-app banners; hardened Sygnal with request timeouts and bounded 5xx retries (TypeScript).',
+      'Owned the iOS release pipeline from staging to TestFlight via EAS and built a cross-platform calendar across mobile and web (React Native, React, Docker).',
+    ],
+  },
+  {
+    role: 'Creator, "Claude\'s Plan"',
     company: '@jeffguo.md',
     companyLink: 'https://www.instagram.com/jeffguo.md',
     dateRange: 'Oct 2025 - Present',
     bullets: [
-      'Scaled tech song parodies to 4.6M+ views and 200k+ shares on Instagram.',
-      'Grew to 2,000+ followers in 30 days by systematically testing hooks, formats, and posting strategies.',
+      'Created "Claude\'s Plan" and developer-parody music catalog: 13.7M+ own Instagram views, 867K+ shares, 18.1K+ followers (IG-verified), and 320K+ Spotify streams.',
+      'Generated 4M views performing live for Rippling at SF Tech Week; played 7 solo tech shows across SF, San Jose, and Toronto (up to ~1,000 engineers), including Tech Roast Show and a corporate offsite for TRM Labs.',
     ],
   },
   {
@@ -248,7 +285,7 @@ export const experienceItems: ExperienceItem[] = [
     location: 'Toronto, ON',
     dateRange: 'May 2025 - Aug 2025',
     bullets: [
-      'Built SEO/GEO content strategy improving click-through rate by 50%, and QA\'d mobile builds with the dev team.',
+      'Tested mobile release builds with engineering and lifted organic click-through rate by 50% via technical SEO/GEO.',
     ],
   },
 ];
@@ -258,7 +295,7 @@ export const portfolioProjects: Project[] = [
   {
     title: 'The Boards',
     tech: ['React Native', 'Expo', 'Supabase'],
-    description: 'A shared leaderboard IOS app designed for friend groups.',
+    description: 'A shared leaderboard iOS app designed for friend groups (100+ users on the App Store).',
     codeLink: 'https://github.com/JeffGuo-06/the-boards',
     demoLink: 'https://theboards.app',
     imageType: 'iphone',
@@ -276,7 +313,7 @@ export const portfolioProjects: Project[] = [
   {
     title: 'SHOUT',
     tech: ['Swift', 'AudioShake'],
-    description: 'An AI voice removal app, that is marketed towards concert goers who want clean concert videos.',
+    description: 'An AI voice removal app that removes your voice from concert videos.',
     demoLink: 'https://guojeff.com/shout',
     imageType: 'iphone',
     imageSrc: '/assets/shout-demo.png',
@@ -285,20 +322,29 @@ export const portfolioProjects: Project[] = [
 
 // Skills Data
 export const skillsData = [
-  { category: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'Swift', 'SQL', 'Bash'] },
-  { category: 'Frontend & Mobile', items: ['React', 'Next.js', 'React Native', 'Expo', 'SwiftUI', 'Tailwind CSS'] },
-  { category: 'Backend & Data', items: ['Node.js', 'Express', 'FastAPI', 'Prisma', 'PostgreSQL', 'Supabase', 'Firebase'] },
-  { category: 'Cloud & Tools', items: ['Docker', 'AWS', 'Vercel', 'Git', 'CI/CD', 'Stripe', 'OpenAI'] },
+  { category: 'Languages', items: ['Swift', 'TypeScript', 'Python', 'JavaScript', 'SQL', 'Bash'] },
+  {
+    category: 'Apple & Mobile',
+    items: ['SwiftUI', 'AppKit', 'Core Audio', 'CoreBluetooth', 'React Native', 'Expo', 'TestFlight', 'Xcode'],
+  },
+  {
+    category: 'Web & Backend',
+    items: ['React', 'Next.js', 'Node.js', 'Prisma', 'PostgreSQL', 'Supabase', 'Tailwind CSS', 'Stripe'],
+  },
+  {
+    category: 'Infra & AI Tools',
+    items: ['Docker', 'Vercel', 'Git', 'Linux', 'CI/CD', 'tmux', 'Playwright', 'Claude Code', 'Codex', 'OpenAI API'],
+  },
 ];
 
 // Page Content
 export const pageContent = {
   intro: {
     name: 'JEFFGUO.md',
-    role: 'CS @ Waterloo',
+    role: 'Math @ Waterloo',
     location: 'Toronto, ON',
     description: `Let's make coding cool again. (it never was)`,
-    bio: 'CS student at Waterloo. I build mobile apps, ship to production, and make tech content on the side.',
+    bio: 'Computational Math @ Waterloo. SWE intern @ Superwhisper. I build macOS & iOS apps and make tech-parody music at @jeffguo.md.',
   },
   about: {
     image: '/assets/jeff-about.jpg',
@@ -306,9 +352,9 @@ export const pageContent = {
     name: 'JEFFGUO.md',
     verified: true,
     stats: 'Full Slack Developer',
-    bio: `Hey I'm Jeff! You probably know me from my prompting reel, I hope you liked it
+    bio: `Hey I'm Jeff! You probably know me from Claude's Plan or my techrot reels, I hope you liked them.
 
-These days, I just wanna create whatever I want, build whatever I want and not think about making money or padding my resume. 
+These days, I just wanna create whatever I want, build whatever I want and not think about making money or padding my resume.
 Thank you all for letting me do that.`,
     isFollowing: false,
   },
@@ -341,7 +387,7 @@ Thank you all for letting me do that.`,
   socials: {
     instagram: 'https://www.instagram.com/jeffguo.md',
     github: 'https://github.com/JeffGuo-06',
-    linkedin: 'https://www.linkedin.com/in/guo-jeff',
+    linkedin: 'https://www.linkedin.com/in/jeffguo06/',
     email: 'jeffguo.06@gmail.com',
   },
 };
@@ -350,9 +396,10 @@ Thank you all for letting me do that.`,
 export const portfolioContent = {
   intro: {
     name: 'Jeff Guo',
-    role: 'Full Stack Developer',
+    role: 'Software Engineer',
     location: 'Toronto, ON',
-    description: "I'm a full stack developer specializing in creating intuitive and reliable mobile apps."
+    description:
+      'Computational Math student at Waterloo and software engineering intern at Superwhisper building macOS, iOS, and full-stack apps.',
   },
   sections: {
     projects: {
@@ -366,7 +413,7 @@ export const portfolioContent = {
   },
   socials: {
     github: 'https://github.com/JeffGuo-06',
-    linkedin: 'https://www.linkedin.com/in/guo-jeff/',
+    linkedin: 'https://www.linkedin.com/in/jeffguo06/',
     email: 'jeffguo.06@gmail.com',
   },
 };

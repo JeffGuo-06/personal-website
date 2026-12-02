@@ -320,7 +320,7 @@ export function ArtistPage() {
                 <svg viewBox="0 0 24 24" fill="currentColor">
                   <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
                 </svg>
-                <span>guo-jeff</span>
+                <span>jeffguo06</span>
               </a>
               <a
                 href="https://www.instagram.com/jeffguo.md"
@@ -345,7 +345,7 @@ export function ArtistPage() {
                 <span>jeffguo.md</span>
               </a>
               <a
-                href="https://twitter.com/jeffgwoah"
+                href="https://x.com/jeffgwoah"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={classes.socialIcon}
@@ -436,33 +436,45 @@ export function ArtistPage() {
           <section id="projects" className={classes.section}>
             <h2>Projects</h2>
             <div className={classes.projectsList}>
-              {otherProjects.map((project) => (
-                <a
-                  key={project.title}
-                  href={project.demoLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={classes.projectItem}
-                >
-                  <img
-                    src={project.imageSrc}
-                    alt={project.title}
-                    className={classes.projectThumbnail}
-                  />
-                  <div className={classes.projectInfo}>
-                    <h3 className={classes.projectTitle}>{project.title}</h3>
-                    {project.subtitle && (
-                      <p className={classes.projectSubtitle}>{project.subtitle}</p>
-                    )}
-                    <div className={classes.techTags}>
-                      {project.tech.map((t) => (
-                        <span key={t} className={classes.techTag}>{t}</span>
-                      ))}
+              {otherProjects.map((project) => {
+                const content = (
+                  <>
+                    <img
+                      src={project.imageSrc}
+                      alt={project.title}
+                      className={classes.projectThumbnail}
+                    />
+                    <div className={classes.projectInfo}>
+                      <h3 className={classes.projectTitle}>{project.title}</h3>
+                      {project.subtitle && (
+                        <p className={classes.projectSubtitle}>{project.subtitle}</p>
+                      )}
+                      <div className={classes.techTags}>
+                        {project.tech.map((t) => (
+                          <span key={t} className={classes.techTag}>{t}</span>
+                        ))}
+                      </div>
+                      <p className={classes.projectDescription}>{project.description}</p>
                     </div>
-                    <p className={classes.projectDescription}>{project.description}</p>
+                  </>
+                );
+
+                return project.demoLink ? (
+                  <a
+                    key={project.title}
+                    href={project.demoLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={classes.projectItem}
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <div key={project.title} className={classes.projectItem}>
+                    {content}
                   </div>
-                </a>
-              ))}
+                );
+              })}
             </div>
           </section>
 
@@ -569,27 +581,39 @@ export function ArtistPage() {
           <section id="games" className={classes.section}>
             <h2>Games</h2>
             <div className={classes.projectsList}>
-              {gamesProjects.map((game) => (
-                <a
-                  key={game.title}
-                  href={game.demoLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={classes.projectItem}
-                >
-                  <img
-                    src={game.imageSrc}
-                    alt={game.title}
-                    className={classes.projectThumbnail}
-                  />
-                  <div className={classes.projectInfo}>
-                    <h3 className={classes.projectTitle}>{game.title}</h3>
-                    {game.subtitle && (
-                      <p className={classes.projectSubtitle}>{game.subtitle}</p>
-                    )}
+              {gamesProjects.map((game) => {
+                const content = (
+                  <>
+                    <img
+                      src={game.imageSrc}
+                      alt={game.title}
+                      className={classes.projectThumbnail}
+                    />
+                    <div className={classes.projectInfo}>
+                      <h3 className={classes.projectTitle}>{game.title}</h3>
+                      {game.subtitle && (
+                        <p className={classes.projectSubtitle}>{game.subtitle}</p>
+                      )}
+                    </div>
+                  </>
+                );
+
+                return game.demoLink ? (
+                  <a
+                    key={game.title}
+                    href={game.demoLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={classes.projectItem}
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <div key={game.title} className={classes.projectItem}>
+                    {content}
                   </div>
-                </a>
-              ))}
+                );
+              })}
             </div>
           </section>
 

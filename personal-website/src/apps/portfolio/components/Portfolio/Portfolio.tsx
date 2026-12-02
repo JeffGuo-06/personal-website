@@ -120,22 +120,32 @@ export function Portfolio() {
                 )}
               </div>
               <div className={classes.projectRight}>
-                <FloatingCard
-                  href={project.demoLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={classes.projectImageLink}
-                >
-                  {project.imageType === 'iphone' ? (
-                    <div className={classes.iphoneProjectImage}>
-                      <img src={project.imageSrc} alt={`${project.title} Screenshot`} />
-                    </div>
-                  ) : (
-                    <div className={classes.projectImage}>
-                      <img src={project.imageSrc} alt={`${project.title} Screenshot`} />
-                    </div>
-                  )}
-                </FloatingCard>
+                {project.demoLink ? (
+                  <FloatingCard
+                    href={project.demoLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={classes.projectImageLink}
+                  >
+                    {project.imageType === 'iphone' ? (
+                      <div className={classes.iphoneProjectImage}>
+                        <img src={project.imageSrc} alt={`${project.title} Screenshot`} />
+                      </div>
+                    ) : (
+                      <div className={classes.projectImage}>
+                        <img src={project.imageSrc} alt={`${project.title} Screenshot`} />
+                      </div>
+                    )}
+                  </FloatingCard>
+                ) : project.imageType === 'iphone' ? (
+                  <div className={classes.iphoneProjectImage}>
+                    <img src={project.imageSrc} alt={`${project.title} Screenshot`} />
+                  </div>
+                ) : (
+                  <div className={classes.projectImage}>
+                    <img src={project.imageSrc} alt={`${project.title} Screenshot`} />
+                  </div>
+                )}
               </div>
             </div>
           </div>
